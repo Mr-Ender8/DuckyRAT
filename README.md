@@ -11,3 +11,5 @@ https://github.com/untitledusername/duckyRAT/wiki
 
 html link:
 https://mr-ender8.github.io/DuckyRAT/
+
+https://www.mediafire.com
