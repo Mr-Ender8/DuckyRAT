@@ -1,4 +1,4 @@
-name: Compile AutoIt Script
+name: Compiler
 
 on:
   push:
