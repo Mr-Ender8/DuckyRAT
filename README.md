@@ -3,6 +3,10 @@ Code to make a RAT for the USB Rubber Ducky ❤
 This is for educational purposes only.
 Please read the Wiki to see how to use these scripts.
 
+Compiler.md
+https://github.com/Mr-Ender8/DuckyRAT/blob/master/autoit.au3
+
+
 https://github.com/untitledusername/duckyRAT/wiki
 
 html link:
