@@ -1,0 +1,77 @@
+REM ============================================================
+REM  USB Rubber Ducky - AutoIt Tell Remover (Version 2)
+REM  Detects EXE by unique tell marker and deletes it
+REM  Focused on Startup folder + common locations
+REM  DuckyScript 3.0
+REM ============================================================
+
+DELAY 1000
+GUI r
+DELAY 400
+STRING powershell -NoProfile -ExecutionPolicy Bypass
+ENTER
+DELAY 900
+
+STRING $TellMarker = "X9K_P7Q_M2R_V4W_Z8Y_TELL_2026_FAILSAFE"
+ENTER
+STRING $deleted = 0
+ENTER
+STRING $failed = 0
+ENTER
+
+STRING $SearchPaths = @(
+ENTER
+STRING   "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup",
+ENTER
+STRING   "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Startup",
+ENTER
+STRING   "$env:USERPROFILE\Desktop",
+ENTER
+STRING   "$env:USERPROFILE\Downloads",
+ENTER
+STRING   "$env:LOCALAPPDATA",
+ENTER
+STRING   "$env:APPDATA",
+ENTER
+STRING   "$env:TEMP",
+ENTER
+STRING   "C:\Users\Public"
+ENTER
+STRING )
+ENTER
+
+STRING foreach ($path in $SearchPaths) {
+ENTER
+STRING   if (Test-Path $path) {
+ENTER
+STRING     Get-ChildItem -Path $path -Filter *.exe -Recurse -ErrorAction SilentlyContinue -Force | ForEach-Object {
+ENTER
+STRING       try {
+ENTER
+STRING         if (Select-String -Path $_.FullName -Pattern $TellMarker -SimpleMatch -Quiet -ErrorAction SilentlyContinue) {
+ENTER
+STRING           Remove-Item $_.FullName -Force -ErrorAction Stop
+ENTER
+STRING           Write-Host "[DELETED] $($_.FullName)"
+ENTER
+STRING           $deleted++
+ENTER
+STRING         }
+ENTER
+STRING       } catch {
+ENTER
+STRING         $failed++
+ENTER
+STRING       }
+ENTER
+STRING     }
+ENTER
+STRING   }
+ENTER
+STRING }
+ENTER
+
+STRING Write-Host "Deleted: $deleted | Failed: $failed"
+ENTER
+STRING exit
+ENTER
