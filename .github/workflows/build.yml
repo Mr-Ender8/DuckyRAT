@@ -1,0 +1,31 @@
+name: Compile AutoIt Script
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download and Extract AutoIt
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://autoitscript.com" -OutFile "autoit.zip"
+          Expand-Archive -Path "autoit.zip" -DestinationPath "autoit"
+
+      - name: Compile AU3 to EXE
+        shell: pwsh
+        run: |
+          .\autoit\install\Aut2Exe\Aut2exe.exe /in "script.au3" /out "compiled_script.exe" /x64
+
+      - name: Upload Compiled EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Compiled-AutoIt-Executable
+          path: compiled_script.exe
